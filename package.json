@@ -1,13 +1,13 @@
 {
-  "name": "dekon-home",
+  "name": "kalano-shop",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-  "dev": "vite",
-  "build": "vite build",
-  "preview": "vite preview",
-  "deploy": "npm run build && gh-pages -d dist"
-},
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview",
+    "deploy": "npm run build && gh-pages -d dist"
+  },
   "dependencies": {
     "@tailwindcss/vite": "^4.1.0",
     "lucide-react": "^0.468.0",

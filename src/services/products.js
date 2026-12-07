@@ -1,5 +1,6 @@
-import products from '../data/products.json';
-// تنها نقطه دسترسی به داده‌های محصولات؛ برای اتصال بک‌اند، فقط این توابع را به fetch تغییر بده.
-// هر دو تابع Promise برمی‌گردانند تا کامپوننت‌ها با API واقعی سازگار بمانند.
-export async function getProducts(){return products;}
-export async function getProductById(id){return products.find(p=>p.id===Number(id))??null;}
+import defaults from '../data/products.json';
+export const PRODUCT_KEY='kalano-admin-products-v10';
+export function readProducts(){try{const x=JSON.parse(localStorage.getItem(PRODUCT_KEY));return Array.isArray(x)?x:defaults}catch{return defaults}}
+export async function getProducts(){return readProducts()}
+export async function getProductById(id){return readProducts().find(p=>String(p.id)===String(id))??null}
+export function saveProducts(items){if(!Array.isArray(items)||items.some(p=>!p||!Number.isFinite(Number(p.price))||!String(p.titleFa||'').trim()))throw Error('invalid-products');localStorage.setItem(PRODUCT_KEY,JSON.stringify(items));window.dispatchEvent(new Event('kalano-data-updated'))}

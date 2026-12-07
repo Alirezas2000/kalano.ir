@@ -1,6 +1,6 @@
 // سرویس آزمایشی حساب‌ها. در نسخه نهایی تمام عملیات باید در بک‌اند انجام شوند.
 // توجه: ذخیره رمز عبور در مرورگر ناامن است؛ از رمز واقعی استفاده نکنید.
-const KEY='dekon-demo-users';
+const KEY='kalano-demo-users';
 const read=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch{return []}};
 export const normalizePhone=phone=>String(phone).replace(/[۰-۹]/g,c=>String('۰۱۲۳۴۵۶۷۸۹'.indexOf(c))).replace(/[٠-٩]/g,c=>String('٠١٢٣٤٥٦٧٨٩'.indexOf(c))).replace(/\s|-/g,'');
 export function register({firstName,lastName,phone,password}){
@@ -24,4 +24,16 @@ export function updateDemoProfile(userId,{firstName,lastName,phone}){
  const updated={...users[index],firstName:firstName.trim(),lastName:lastName.trim(),phone};
  users[index]=updated;localStorage.setItem(KEY,JSON.stringify(users));
  const {password:_,...safeUser}=updated;return safeUser;
+}
+
+// تغییر رمز در نسخه نمایشی: رمز فعلی بررسی می‌شود و نشست کاربر تغییر نمی‌کند.
+// هشدار: ذخیره رمز به صورت متن ساده فقط برای دمو است و برای تولید ممنوع است.
+export function changeDemoPassword(userId,{currentPassword,newPassword}){
+ const users=read();const index=users.findIndex(x=>x.id===userId);
+ if(index<0)throw Error('not-found');
+ if(users[index].password!==currentPassword)throw Error('wrong-password');
+ if(typeof newPassword!=='string'||newPassword.length<8)throw Error('weak-password');
+ if(newPassword===currentPassword)throw Error('same-password');
+ users[index]={...users[index],password:newPassword};
+ localStorage.setItem(KEY,JSON.stringify(users));return true;
 }

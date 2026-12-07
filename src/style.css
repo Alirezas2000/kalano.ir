@@ -10,3 +10,14 @@ html[lang=en] body{font-family:"Inter","Vazirmatn",sans-serif}
 .dark .glass{background:rgba(18,19,39,.78)}
 .container-main{max-width:1240px;margin-inline:auto;padding-inline:20px}
 button,a{transition:all .2s}button{cursor:pointer}button:disabled{cursor:not-allowed}
+
+/* Kalano v8: جلوگیری از بزرگ‌تر شدن صفحه نسبت به عرض موبایل */
+*,*::before,*::after{box-sizing:border-box}
+html,body,#root{width:100%;max-width:100%;min-width:0}
+body{overflow-x:clip}
+.container-main{width:100%;min-width:0}
+@media(max-width:639px){
+  .container-main{padding-inline:12px}
+  .kalano-brand{max-width:calc(100vw - 176px)}
+  .kalano-brand-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
